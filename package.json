@@ -25,7 +25,7 @@
     "@babel/core": "^7.29.7",
     "@babel/preset-env": "^7.29.7",
     "@rollup/plugin-babel": "^7.2.0",
-    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-commonjs": "^29.1.0",
     "@webcomponents/custom-elements": "^1.6.1",
     "@webcomponents/template": "^1.5.1",
     "@webcomponents/webcomponentsjs": "^2.8.1",
