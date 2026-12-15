@@ -151,11 +151,11 @@ The profile definitions are in [config/targets.json](config/targets.json).
 <!-- start:monthly-release-builds -->
 | Result | Run ID | Date | Trigger | Message |
 |--------|--------|------|----------|---------|
+| ✅ | [#60](https://github.com/arika0093/LegacyBlazorJs/actions/runs/48249395866) | 2026-12-09 | 📅 Scheduled | No updates |
 | ✅ | [#59](https://github.com/arika0093/LegacyBlazorJs/actions/runs/46934796388) | 2026-12-02 | 📅 Scheduled | No updates |
 | ✅ | [#58](https://github.com/arika0093/LegacyBlazorJs/actions/runs/45550681705) | 2026-11-25 | 📅 Scheduled | No updates |
 | ✅ | [#57](https://github.com/arika0093/LegacyBlazorJs/actions/runs/44233333701) | 2026-11-18 | 📅 Scheduled | No updates |
 | ✅ | [#56](https://github.com/arika0093/LegacyBlazorJs/actions/runs/42954237606) | 2026-11-11 | 🔧 Manual | [10.0.15.91 released](https://github.com/arika0093/LegacyBlazorJs/releases/tag/10.0.15.91), [11.0.0.91 released](https://github.com/arika0093/LegacyBlazorJs/releases/tag/11.0.0.91) |
-| ✅ | [#55](https://github.com/arika0093/LegacyBlazorJs/actions/runs/42944811491) | 2026-11-11 | 🔧 Manual | [10.0.15.91 released](https://github.com/arika0093/LegacyBlazorJs/releases/tag/10.0.15.91), [11.0.0.91 released](https://github.com/arika0093/LegacyBlazorJs/releases/tag/11.0.0.91) |
 <!-- end:monthly-release-builds -->
 
 ### Weekly main build
@@ -163,11 +163,11 @@ The profile definitions are in [config/targets.json](config/targets.json).
 <!-- start:weekly-main-build -->
 | Result | Run ID | Date | Message | Upstream main hash |
 |--------|--------|------|---------|--------------------|
+| ✅ | [#230](https://github.com/arika0093/LegacyBlazorJs/actions/runs/49567677426) | 2026-12-15 |  | [bb89b39d](https://github.com/dotnet/aspnetcore/tree/bb89b39d) |
 | ✅ | [#218](https://github.com/arika0093/LegacyBlazorJs/actions/runs/48003123872) | 2026-12-08 |  | [37c1b59f](https://github.com/dotnet/aspnetcore/tree/37c1b59f) |
-| ✅ | [#213](https://github.com/arika0093/LegacyBlazorJs/actions/runs/46613022328) | 2026-12-01 |  | [1882df3d](https://github.com/dotnet/aspnetcore/tree/1882df3d) |
+| ✅ | [#213](https://github.com/arika0093/LegacyBlazorJs/actions/runs/46613022328) | 2026-12-01 |  | [71a34d2d](https://github.com/dotnet/aspnetcore/tree/71a34d2d) |
 | ❌ | [#205](https://github.com/arika0093/LegacyBlazorJs/actions/runs/45326496365) | 2026-11-24 | Error in smoke-test (es5) / test-compat | [b12c4209](https://github.com/dotnet/aspnetcore/tree/b12c4209) |
 | ❌ | [#202](https://github.com/arika0093/LegacyBlazorJs/actions/runs/44004347786) | 2026-11-17 | Error in resolve-build-metadata | [49147673](https://github.com/dotnet/aspnetcore/tree/49147673) |
-| ✅ | [#196](https://github.com/arika0093/LegacyBlazorJs/actions/runs/42742498629) | 2026-11-10 |  | [eeceb660](https://github.com/dotnet/aspnetcore/tree/eeceb660) |
 <!-- end:weekly-main-build -->
 
 ## Note
