@@ -9,6 +9,7 @@ import {
 
 const VIRTUAL_ID = 'legacy-blazor-corejs-polyfill';
 const RESOLVED_VIRTUAL_ID = '\0legacy-blazor-corejs-polyfill';
+const repoRequire = createRequire(import.meta.url);
 
 export const polyfillModules = [
   'core-js/actual',
@@ -51,9 +52,10 @@ function createCoreJsBrowserEnvPlugin() {
   };
 }
 
-async function buildCoreJsPolyfillSource() {
+async function buildCoreJsPolyfillSource(targets) {
   const workspaceRequire = createRequire(path.join(process.cwd(), 'package.json'));
   const { rollup } = workspaceRequire('rollup');
+  const { transformSync } = repoRequire('@babel/core');
   const nodeResolveModule = workspaceRequire('@rollup/plugin-node-resolve');
   const commonjsModule = workspaceRequire('@rollup/plugin-commonjs');
   const nodeResolve = nodeResolveModule.default ?? nodeResolveModule.nodeResolve ?? nodeResolveModule;
@@ -82,7 +84,25 @@ async function buildCoreJsPolyfillSource() {
       throw new Error('Could not generate core-js polyfill output.');
     }
 
-    return chunk.code;
+    // The upstream @rollup/plugin-commonjs version used by the workspace can
+    // emit newer syntax (for example optional catch binding) in its helper
+    // module, which this inner bundle would otherwise leave untranspiled.
+    const transformed = transformSync(chunk.code, {
+      babelrc: false,
+      configFile: false,
+      sourceType: 'script',
+      presets: [['@babel/preset-env', {
+        targets,
+        modules: false,
+        bugfixes: true,
+        useBuiltIns: false,
+      }]],
+    });
+    if (!transformed?.code) {
+      throw new Error('Could not transpile core-js polyfill output.');
+    }
+
+    return transformed.code;
   } finally {
     await bundle.close();
   }
@@ -95,6 +115,6 @@ export function legacyCoreJsPolyfillPlugin(targets) {
   return createEntryChunkPrependPlugin({
     name: 'legacy-corejs-polyfill',
     isEnabled: () => needsCoreJsPolyfill(targets),
-    loadSource: buildCoreJsPolyfillSource,
+    loadSource: () => buildCoreJsPolyfillSource(targets),
   });
 }
